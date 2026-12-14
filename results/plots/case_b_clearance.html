@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case B — Greatest Clearance (O1 + O2, alt &lt;= 4 m)</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0f172a; color: #e2e8f0; }
+    .wrap { display: grid; grid-template-columns: 1fr 340px; height: 100vh; }
+    .main { display: flex; flex-direction: column; padding: 14px; gap: 10px; }
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .title { font-size: 18px; font-weight: 700; }
+    .controls { display: flex; gap: 8px; }
+    button { background: #2563eb; color: #fff; border: none; border-radius: 6px; padding: 7px 14px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    button.sec { background: #334155; }
+    #plot { flex: 1; background: #1e293b; border-radius: 10px; }
+    .side { background: #111827; border-left: 1px solid #1f2937; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: #1e293b; border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.45; }
+    .card h3 { margin: 0 0 6px 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; }
+    .log-row { margin-bottom: 6px; font-size: 12px; word-break: break-word; }
+    .badge { display: inline-block; padding: 1px 6px; border-radius: 4px; color: #0f172a; font-weight: 700; font-size: 10px; margin-right: 4px; }
+    @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; height: auto; } #plot { height: 65vh; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="main">
+      <div class="header">
+        <div class="title">Case B — Greatest Clearance (O1 + O2, alt &lt;= 4 m)</div>
+        <div class="controls">
+          <button id="playBtn" onclick="togglePlay()">&#9654; Play Drone</button>
+          <button class="sec" onclick="resetDrone()">&#8634; Reset</button>
+        </div>
+      </div>
+      <div id="plot"></div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h3>Request</h3>
+        <div>Now find the route with the greatest clearance among the feasible routes.</div>
+      </div>
+      <div class="card">
+        <h3>Agent Explanation</h3>
+        <div>Successfully found 3 distinct valid routes with preference set to greatest clearance. The recommended route (R1) achieves a length of 18.924 m and a maximum clearance of 3.0 m. Alternative route R2 also achieves 3.0 m clearance with a length of 19.190 m, and route R3 provides 2.475 m clearance with a length of 14.734 m.</div>
+      </div>
+      <div class="card">
+        <h3>Agent Decision &amp; Tool Log</h3>
+        <div class="log-row"><span class="badge" style="background:#38bdf8">TOOL</span> <span>Called update_constraints({&quot;preference&quot;: &quot;clearance&quot;})</span></div>
+<div class="log-row"><span class="badge" style="background:#38bdf8">TOOL</span> <span>Called check_feasibility({})</span></div>
+<div class="log-row"><span class="badge" style="background:#38bdf8">TOOL</span> <span>Called plan_and_validate({&quot;strategy&quot;: &quot;astar_clearance&quot;})</span></div>
+<div class="log-row"><span class="badge" style="background:#22c55e">VALID</span> <span>Attempt 1 (astar_clearance): valid route len=14.734m, clr=2.475m</span></div>
+<div class="log-row"><span class="badge" style="background:#22c55e">VALID</span> <span>Attempt 1 (astar_clearance): valid route len=18.924m, clr=3.0m</span></div>
+<div class="log-row"><span class="badge" style="background:#22c55e">VALID</span> <span>Attempt 1 (astar_clearance): valid route len=19.19m, clr=3.0m</span></div>
+<div class="log-row"><span class="badge" style="background:#38bdf8">TOOL</span> <span>Called plan_and_validate({&quot;strategy&quot;: &quot;corridor_bypass&quot;})</span></div>
+<div class="log-row"><span class="badge" style="background:#22c55e">VALID</span> <span>Attempt 2 (corridor_bypass): valid route len=10.172m, clr=0.55m</span></div>
+<div class="log-row"><span class="badge" style="background:#22c55e">VALID</span> <span>Attempt 2 (corridor_bypass): valid route len=10.722m, clr=0.8m</span></div>
+<div class="log-row"><span class="badge" style="background:#22c55e">VALID</span> <span>Attempt 2 (corridor_bypass): valid route len=12.616m, clr=1.5m</span></div>
+<div class="log-row"><span class="badge" style="background:#22c55e">VALID</span> <span>Attempt 2 (corridor_bypass): valid route len=16.055m, clr=2.5m</span></div>
+<div class="log-row"><span class="badge" style="background:#22c55e">VALID</span> <span>Attempt 2 (corridor_bypass): valid route len=14.77m, clr=2.043m</span></div>
+<div class="log-row"><span class="badge" style="background:#ef4444">REJECT</span> <span>Attempt 2 (corridor_bypass): rejected [&#x27;obstacle_clearance&#x27;]</span></div>
+<div class="log-row"><span class="badge" style="background:#22c55e">VALID</span> <span>Attempt 2 (corridor_bypass): valid route len=10.131m, clr=0.5m</span></div>
+<div class="log-row"><span class="badge" style="background:#ef4444">REJECT</span> <span>Attempt 2 (corridor_bypass): rejected [&#x27;obstacle_clearance&#x27;]</span></div>
+<div class="log-row"><span class="badge" style="background:#ef4444">REJECT</span> <span>Attempt 2 (corridor_bypass): rejected [&#x27;obstacle_clearance&#x27;]</span></div>
+<div class="log-row"><span class="badge" style="background:#22c55e">VALID</span> <span>Attempt 2 (corridor_bypass): valid route len=11.632m, clr=0.7m</span></div>
+<div class="log-row"><span class="badge" style="background:#22c55e">VALID</span> <span>Attempt 2 (corridor_bypass): valid route len=11.632m, clr=0.7m</span></div>
+<div class="log-row"><span class="badge" style="background:#22c55e">VALID</span> <span>Attempt 2 (corridor_bypass): valid route len=15.234m, clr=1.94m</span></div>
+<div class="log-row"><span class="badge" style="background:#22c55e">VALID</span> <span>Attempt 2 (corridor_bypass): valid route len=15.234m, clr=1.94m</span></div>
+<div class="log-row"><span class="badge" style="background:#ef4444">REJECT</span> <span>Attempt 2 (corridor_bypass): rejected [&#x27;obstacle_clearance&#x27;]</span></div>
+<div class="log-row"><span class="badge" style="background:#ef4444">REJECT</span> <span>Attempt 2 (corridor_bypass): rejected [&#x27;obstacle_clearance&#x27;]</span></div>
+<div class="log-row"><span class="badge" style="background:#ef4444">REJECT</span> <span>Attempt 2 (corridor_bypass): rejected [&#x27;obstacle_clearance&#x27;]</span></div>
+<div class="log-row"><span class="badge" style="background:#ef4444">REJECT</span> <span>Attempt 2 (corridor_bypass): rejected [&#x27;obstacle_clearance&#x27;]</span></div>
+<div class="log-row"><span class="badge" style="background:#38bdf8">TOOL</span> <span>Called finish_task({&quot;explanation&quot;: &quot;Successfully found 3 distinct valid routes prioritizing clearance. The recommended route (R1) achieves a maximum clearance of 3.000 m with a total length of 18.924 m.&quot;})</span></div>
+<div class="log-row"><span class="badge" style="background:#a855f7">FINAL</span> <span>Status=OK, recommended=R1, attempts=2/12</span></div>
+
+      </div>
+    </div>
+  </div>
+  <script>
+    const traces = [{"type": "mesh3d", "name": "Obstacle O1", "x": [4, 6, 6, 4, 4, 6, 6, 4], "y": [3, 3, 7, 7, 3, 3, 7, 7], "z": [0, 0, 0, 0, 5, 5, 5, 5], "i": [0, 0, 4, 4, 0, 0, 2, 2, 1, 1, 0, 0], "j": [1, 2, 5, 6, 1, 5, 3, 7, 2, 6, 3, 7], "k": [2, 3, 6, 7, 5, 4, 7, 6, 6, 5, 7, 4], "color": "#ef4444", "opacity": 0.4, "flatshading": true, "hoverinfo": "name"}, {"type": "mesh3d", "name": "Obstacle O2", "x": [4, 6, 6, 4, 4, 6, 6, 4], "y": [0, 0, 2, 2, 0, 0, 2, 2], "z": [0, 0, 0, 0, 9, 9, 9, 9], "i": [0, 0, 4, 4, 0, 0, 2, 2, 1, 1, 0, 0], "j": [1, 2, 5, 6, 1, 5, 3, 7, 2, 6, 3, 7], "k": [2, 3, 6, 7, 5, 4, 7, 6, 6, 5, 7, 4], "color": "#ef4444", "opacity": 0.4, "flatshading": true, "hoverinfo": "name"}, {"type": "mesh3d", "name": "Altitude Cap (4.0 m)", "x": [0, 10, 10, 0], "y": [0, 0, 10, 10], "z": [4.0, 4.0, 4.0, 4.0], "i": [0, 0], "j": [1, 2], "k": [2, 3], "color": "#38bdf8", "opacity": 0.16, "hoverinfo": "name"}, {"type": "scatter3d", "mode": "markers+text", "name": "Start", "x": [1.0], "y": [5.0], "z": [2.0], "text": ["START"], "textposition": "top center", "marker": {"size": 7, "color": "#3b82f6"}}, {"type": "scatter3d", "mode": "markers+text", "name": "Goal", "x": [9.0], "y": [5.0], "z": [2.0], "text": ["GOAL"], "textposition": "top center", "marker": {"size": 7, "color": "#22c55e", "symbol": "square"}}, {"type": "scatter3d", "mode": "lines", "name": "X1 (rejected: obstacle_clearance)", "x": [1.0, 3.0, 7.0, 9.0], "y": [5.0, 0.0, 0.0, 5.0], "z": [2.0, 2.0, 2.0, 2.0], "line": {"color": "#f87171", "width": 3, "dash": "dash"}}, {"type": "scatter3d", "mode": "lines", "name": "X2 (rejected: obstacle_clearance)", "x": [1.0, 3.0, 7.0, 9.0], "y": [5.0, 5.0, 5.0, 5.0], "z": [2.0, 4.0, 4.0, 2.0], "line": {"color": "#f87171", "width": 3, "dash": "dash"}}, {"type": "scatter3d", "mode": "lines", "name": "X3 (rejected: obstacle_clearance)", "x": [1.0, 3.0, 7.0, 9.0], "y": [5.0, 5.0, 5.0, 5.0], "z": [2.0, 0.0, 0.0, 2.0], "line": {"color": "#f87171", "width": 3, "dash": "dash"}}, {"type": "scatter3d", "mode": "lines+markers", "name": "R1 \u2605 (len=18.924m, clr=3.000m)", "x": [1.0, 1.0, 3.0, 8.0, 10.0, 9.0], "y": [5.0, 9.0, 10.0, 10.0, 5.5, 5.0], "z": [2.0, 0.0, 0.0, 0.0, 0.0, 2.0], "line": {"color": "#22c55e", "width": 7}, "marker": {"size": 4}}, {"type": "scatter3d", "mode": "lines+markers", "name": "R2 (len=19.190m, clr=3.000m)", "x": [1.0, 1.0, 3.5, 8.0, 10.0, 9.0], "y": [5.0, 9.5, 10.0, 10.0, 5.5, 5.0], "z": [2.0, 4.0, 4.0, 4.0, 4.0, 2.0], "line": {"color": "#f59e0b", "width": 4}, "marker": {"size": 4}}, {"type": "scatter3d", "mode": "lines+markers", "name": "R3 (len=16.055m, clr=2.500m)", "x": [1.0, 1.5, 8.5, 9.0], "y": [5.0, 9.5, 9.5, 5.0], "z": [2.0, 2.0, 2.0, 2.0], "line": {"color": "#a855f7", "width": 4}, "marker": {"size": 4}}, {"type": "scatter3d", "mode": "markers", "name": "Drone (Animated)", "x": [1.0], "y": [5.0], "z": [2.0], "marker": {"size": 9, "color": "#facc15", "symbol": "diamond"}}];
+    const animFrames = [[1.0, 5.0, 2.0], [1.0, 5.2418, 1.8791], [1.0, 5.4836, 1.7582], [1.0, 5.7254, 1.6373], [1.0, 5.9672, 1.5164], [1.0, 6.209, 1.3955], [1.0, 6.4508, 1.2746], [1.0, 6.6926, 1.1537], [1.0, 6.9344, 1.0328], [1.0, 7.1762, 0.9119], [1.0, 7.418, 0.791], [1.0, 7.6598, 0.6701], [1.0, 7.9016, 0.5492], [1.0, 8.1434, 0.4283], [1.0, 8.3852, 0.3074], [1.0, 8.627, 0.1865], [1.0, 8.8688, 0.0656], [1.1106, 9.0553, 0.0], [1.3524, 9.1762, 0.0], [1.5942, 9.2971, 0.0], [1.836, 9.418, 0.0], [2.0778, 9.5389, 0.0], [2.3196, 9.6598, 0.0], [2.5614, 9.7807, 0.0], [2.8032, 9.9016, 0.0], [3.0503, 10.0, 0.0], [3.3207, 10.0, 0.0], [3.591, 10.0, 0.0], [3.8614, 10.0, 0.0], [4.1317, 10.0, 0.0], [4.402, 10.0, 0.0], [4.6724, 10.0, 0.0], [4.9427, 10.0, 0.0], [5.2131, 10.0, 0.0], [5.4834, 10.0, 0.0], [5.7538, 10.0, 0.0], [6.0241, 10.0, 0.0], [6.2944, 10.0, 0.0], [6.5648, 10.0, 0.0], [6.8351, 10.0, 0.0], [7.1055, 10.0, 0.0], [7.3758, 10.0, 0.0], [7.6461, 10.0, 0.0], [7.9165, 10.0, 0.0], [8.0759, 9.8293, 0.0], [8.1857, 9.5822, 0.0], [8.2955, 9.3352, 0.0], [8.4053, 9.0881, 0.0], [8.5151, 8.8411, 0.0], [8.6249, 8.5941, 0.0], [8.7347, 8.347, 0.0], [8.8445, 8.1, 0.0], [8.9542, 7.8529, 0.0], [9.064, 7.6059, 0.0], [9.1738, 7.3589, 0.0], [9.2836, 7.1118, 0.0], [9.3934, 6.8648, 0.0], [9.5032, 6.6177, 0.0], [9.613, 6.3707, 0.0], [9.7228, 6.1236, 0.0], [9.8326, 5.8766, 0.0], [9.9424, 5.6296, 0.0], [9.9439, 5.4719, 0.1122], [9.8259, 5.413, 0.3482], [9.7079, 5.354, 0.5842], [9.5899, 5.295, 0.8201], [9.4719, 5.236, 1.0561], [9.354, 5.177, 1.2921], [9.236, 5.118, 1.5281], [9.118, 5.059, 1.764], [9.0, 5.0, 2.0]];
+    const droneTraceIndex = 11;
+    const layout = {
+      paper_bgcolor: '#1e293b',
+      plot_bgcolor: '#1e293b',
+      font: { color: '#e2e8f0' },
+      margin: { l: 0, r: 0, t: 10, b: 0 },
+      legend: { x: 0.01, y: 0.99, bgcolor: 'rgba(15,23,42,0.75)' },
+      scene: {
+        xaxis: { title: 'X (m)', range: [0, 10], gridcolor: '#334155' },
+        yaxis: { title: 'Y (m)', range: [0, 10], gridcolor: '#334155' },
+        zaxis: { title: 'Z (m)', range: [0, 10], gridcolor: '#334155' },
+        aspectmode: 'cube'
+      }
+    };
+    Plotly.newPlot('plot', traces, layout, { responsive: true });
+
+    let frameIdx = 0;
+    let timer = null;
+    const playBtn = document.getElementById('playBtn');
+    if (!animFrames.length) {
+      playBtn.disabled = true;
+      playBtn.style.opacity = 0.45;
+    }
+
+    function stepDrone() {
+      if (!animFrames.length) return;
+      frameIdx = (frameIdx + 1) % animFrames.length;
+      const p = animFrames[frameIdx];
+      Plotly.restyle('plot', { x: [[p[0]]], y: [[p[1]]], z: [[p[2]]] }, [droneTraceIndex]);
+    }
+
+    function togglePlay() {
+      if (!animFrames.length) return;
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+        playBtn.innerHTML = '&#9654; Play Drone';
+      } else {
+        timer = setInterval(stepDrone, 60);
+        playBtn.innerHTML = '&#9208; Pause';
+      }
+    }
+
+    function resetDrone() {
+      if (timer) togglePlay();
+      if (!animFrames.length) return;
+      frameIdx = 0;
+      const p = animFrames[0];
+      Plotly.restyle('plot', { x: [[p[0]]], y: [[p[1]]], z: [[p[2]]] }, [droneTraceIndex]);
+    }
+  </script>
+</body>
+</html>

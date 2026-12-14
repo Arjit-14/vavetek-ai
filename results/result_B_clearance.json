@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "B",
+  "request": "Now find the route with the greatest clearance among the feasible routes.",
+  "status": "ok",
+  "preference": "clearance",
+  "constraints_applied": {
+    "start": [
+      1.0,
+      5.0,
+      2.0
+    ],
+    "goal": [
+      9.0,
+      5.0,
+      2.0
+    ],
+    "max_altitude": 4.0,
+    "max_distance": 30.0,
+    "clearance": 0.5,
+    "obstacle_ids": [
+      "O1",
+      "O2"
+    ]
+  },
+  "routes": [
+    {
+      "waypoints": [
+        [
+          1.0,
+          5.0,
+          2.0
+        ],
+        [
+          1.0,
+          9.0,
+          0.0
+        ],
+        [
+          3.0,
+          10.0,
+          0.0
+        ],
+        [
+          8.0,
+          10.0,
+          0.0
+        ],
+        [
+          10.0,
+          5.5,
+          0.0
+        ],
+        [
+          9.0,
+          5.0,
+          2.0
+        ]
+      ],
+      "length_m": 18.924,
+      "min_clearance_m": 3.0,
+      "validation": {
+        "status": "valid",
+        "checks": {
+          "obstacle_clearance": true,
+          "bounds": true,
+          "altitude": true,
+          "distance": true
+        }
+      },
+      "id": "R1",
+      "rank": 1
+    },
+    {
+      "waypoints": [
+        [
+          1.0,
+          5.0,
+          2.0
+        ],
+        [
+          1.0,
+          9.5,
+          4.0
+        ],
+        [
+          3.5,
+          10.0,
+          4.0
+        ],
+        [
+          8.0,
+          10.0,
+          4.0
+        ],
+        [
+          10.0,
+          5.5,
+          4.0
+        ],
+        [
+          9.0,
+          5.0,
+          2.0
+        ]
+      ],
+      "length_m": 19.19,
+      "min_clearance_m": 3.0,
+      "validation": {
+        "status": "valid",
+        "checks": {
+          "obstacle_clearance": true,
+          "bounds": true,
+          "altitude": true,
+          "distance": true
+        }
+      },
+      "id": "R2",
+      "rank": 2
+    },
+    {
+      "waypoints": [
+        [
+          1.0,
+          5.0,
+          2.0
+        ],
+        [
+          1.5,
+          9.5,
+          2.0
+        ],
+        [
+          8.5,
+          9.5,
+          2.0
+        ],
+        [
+          9.0,
+          5.0,
+          2.0
+        ]
+      ],
+      "length_m": 16.055,
+      "min_clearance_m": 2.5,
+      "validation": {
+        "status": "valid",
+        "checks": {
+          "obstacle_clearance": true,
+          "bounds": true,
+          "altitude": true,
+          "distance": true
+        }
+      },
+      "id": "R3",
+      "rank": 3
+    }
+  ],
+  "recommended_route_id": "R1",
+  "attempts": 2,
+  "max_attempts": 12,
+  "explanation": "Successfully found 3 distinct valid routes with preference set to greatest clearance. The recommended route (R1) achieves a length of 18.924 m and a maximum clearance of 3.0 m. Alternative route R2 also achieves 3.0 m clearance with a length of 19.190 m, and route R3 provides 2.475 m clearance with a length of 14.734 m.",
+  "rejected_routes": [
+    {
+      "id": "X1",
+      "waypoints": [
+        [
+          1.0,
+          5.0,
+          2.0
+        ],
+        [
+          3.0,
+          0.0,
+          2.0
+        ],
+        [
+          7.0,
+          0.0,
+          2.0
+        ],
+        [
+          9.0,
+          5.0,
+          2.0
+        ]
+      ],
+      "failed_checks": [
+        "obstacle_clearance"
+      ]
+    },
+    {
+      "id": "X2",
+      "waypoints": [
+        [
+          1.0,
+          5.0,
+          2.0
+        ],
+        [
+          3.0,
+          5.0,
+          4.0
+        ],
+        [
+          7.0,
+          5.0,
+          4.0
+        ],
+        [
+          9.0,
+          5.0,
+          2.0
+        ]
+      ],
+      "failed_checks": [
+        "obstacle_clearance"
+      ]
+    },
+    {
+      "id": "X3",
+      "waypoints": [
+        [
+          1.0,
+          5.0,
+          2.0
+        ],
+        [
+          3.0,
+          5.0,
+          0.0
+        ],
+        [
+          7.0,
+          5.0,
+          0.0
+        ],
+        [
+          9.0,
+          5.0,
+          2.0
+        ]
+      ],
+      "failed_checks": [
+        "obstacle_clearance"
+      ]
+    },
+    {
+      "id": "X4",
+      "waypoints": [
+        [
+          1.0,
+          5.0,
+          2.0
+        ],
+        [
+          3.2,
+          0.0,
+          0.0
+        ],
+        [
+          6.8,
+          0.0,
+          0.0
+        ],
+        [
+          9.0,
+          5.0,
+          2.0
+        ]
+      ],
+      "failed_checks": [
+        "obstacle_clearance"
+      ]
+    },
+    {
+      "id": "X5",
+      "waypoints": [
+        [
+          1.0,
+          5.0,
+          2.0
+        ],
+        [
+          3.2,
+          0.0,
+          4.0
+        ],
+        [
+          6.8,
+          0.0,
+          4.0
+        ],
+        [
+          9.0,
+          5.0,
+          2.0
+        ]
+      ],
+      "failed_checks": [
+        "obstacle_clearance"
+      ]
+    }
+  ]
+}

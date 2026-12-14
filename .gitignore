@@ -1,0 +1,14 @@
+# Virtual environment
+.venv/
+venv/
+
+# Secrets - NEVER commit .env
+.env
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Temporary session files
+session*.json
